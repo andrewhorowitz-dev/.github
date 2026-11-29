@@ -24,7 +24,7 @@ Repositories whose primary artifact is a website: a static site, landing page, w
 
 **A web application is a website for this rule.** However app-like it behaves in the browser, a web application is never `apps-`; a repository that is the website takes `web-`. (Owner's ruling, Nov 29, 2026.)
 
-- **One repository per domain.**
+- **One repository per domain.** Exception: where one repository serves several domains of a single product family, the name after the prefix is the family's name, not one domain — `web-clarity` serves homeworkclarity.com, loadclarity.com, and weekclarity.com, and the repository description names its domains.
 - The name after the prefix is **the domain itself, with its dots turned into hyphens**:
   - `web-andrewdhorowitz-com` — the site for andrewdhorowitz.com
   - `web-andrewdhorowitz-dev` — the site for andrewdhorowitz.dev
