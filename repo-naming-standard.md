@@ -20,7 +20,9 @@ A repository gets exactly one prefix. If a repository seems to fit two categorie
 
 ### `web-` — websites
 
-Repositories whose primary artifact is a website: a static site, landing page, or web front end served at a domain.
+Repositories whose primary artifact is a website: a static site, landing page, web front end, or **web application** served at a domain and reached through the browser.
+
+**A web application is a website for this rule.** However app-like it behaves in the browser, a web application is never `apps-`; a repository that is the website takes `web-`. (Owner's ruling, Nov 29, 2026.)
 
 - **One repository per domain.**
 - The name after the prefix is **the domain itself, with its dots turned into hyphens**:
@@ -31,7 +33,7 @@ Repositories whose primary artifact is a website: a static site, landing page, o
 
 ### `apps-` — installable applications
 
-Repositories whose primary artifact is an installable application: an Android app, a TWA/app wrapper, or another package a user installs on a device.
+Repositories whose primary artifact is an installable application: an Android app, a TWA/app wrapper published as an app, or another package a user installs on a device. The line is the shipped artifact: a wrapper repository whose product is the installable package is `apps-`; the web application it wraps is `web-`, never `apps-`.
 
 - This prefix **replaces the old trailing `-app` suffix.** `status-board-app` becomes `apps-status-board`.
 - The name after the prefix is the product name: `apps-home-helper`, `apps-quillsend`, `apps-status-board`.
@@ -74,7 +76,7 @@ For a new repository, ask in this order and stop at the first yes:
 3. Is its primary artifact a package or library published for others? → `opensource-`
 4. Is its primary artifact an installable application? → `apps-`
 5. Is its primary artifact a hosted backend or API? → `services-`
-6. Is its primary artifact a website? → `web-`
+6. Is its primary artifact a website or web application? → `web-`
 
 If none fits cleanly, the primary-artifact rule decides: name it for the thing it ships first, and note the ambiguity in the repository description rather than inventing a new prefix. New prefixes are added to this standard deliberately, in a revision of this document — never improvised per repository.
 
