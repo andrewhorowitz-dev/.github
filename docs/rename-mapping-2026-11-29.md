@@ -25,7 +25,7 @@
 | 12 | `home-helper` | `apps-home-helper` | Android app (Home Helper), Play-published. | Private; 3 workflows (Build APK, Play listing rename, Verify internal track) — **the fleet's most active Play release pipeline**, with a version-policy trail in fleet-kit. High risk: rename only on its own verified pass, no release in flight. |
 | 13 | `homework-clarity` | `apps-homework-clarity` | The repo's one workflow is "Build Android (TWA)" — its artifact is the installable TWA wrapper for Homework Clarity. (The web app itself lives in the `clarity` monorepo, row 4.) | Private; 1 workflow. Low activity since Nov 22. Medium-low risk; note the overlap with `clarity` so the pair reads coherently after both renames. |
 | 14 | `infra-state` | `fleet-infra-state` | Versioned backups of fleet-wide infrastructure configuration (Cloudflare config, scripts) — fleet infrastructure, not one product's service. | Private; **zero workflows**; untouched since Nov 3. Very low risk. |
-| 15 | `me-app` | `apps-me` | "It's Me" — the owner's root-key holder app; an installable Android app. Trailing `-app` becomes the `apps-` prefix. | Private; 3 workflows including **Play release**. High risk: this app is the fleet's root of trust, and its workflows have bitten on hardcoded repo paths before (fixed Nov 28) — the sweep must re-verify them after the rename. |
+| 15 | `me-app` | `apps-itsme` — revised by the owner, Nov 29, 2026 (was `apps-me`) | "It's Me" — the owner's root-key holder app; an installable Android app. Trailing `-app` becomes the `apps-` prefix. | Private; 3 workflows including **Play release**. High risk: this app is the fleet's root of trust, and its workflows have bitten on hardcoded repo paths before (fixed Nov 28) — the sweep must re-verify them after the rename. |
 | 16 | `my-family-routines-app` | **OWNER'S HANDS** — empty; owner's note Nov 29, 2026: it is empty for any purpose and he will clean it out himself. Not renamed. | Verified empty: the repo has no content (root listing 404) and no workflows. The real app transferred under its new name, `routines-and-streaks` (row 21); this is the empty shell the bulk transfer also carried over. There is nothing to categorize. | Public; GitHub Pages is switched on against an empty repo, serving nothing. **Recommendation: do not rename — archive or delete it** (owner's call, outside this mapping). No risk either way. |
 | 17 | `my-family-routines-app-archive` | **Exempt** | Archived — frozen history keeps its name. | Archived Oct 2026. None. |
 | 18 | `private-section` | `web-private-section` | The artifact is a website — the gated, generated private section — served by a Worker gate (`_worker.js`) with a Python generator. The site is the product; the Worker is its door. | Private; 3 workflows (CI, Firebase Admin). **Its generator is already broken by the Nov 28 transfer** (it hardcodes the old owner account and a personal-token pull path; the fix is already scoped as an existing board item). Rename this repo *inside* that fix pass, not before it — one sweep, not two. Medium risk. |
@@ -80,7 +80,7 @@
 13. `routines-and-streaks` → `web-routines-andrewdhorowitz-com`
 14. `aimf-protocol` → owner's category pick (public Pages URL changes — announce/verify links)
 15. `home-helper` → `apps-home-helper`
-16. `me-app` → `apps-me`
+16. `me-app` → `apps-itsme`
 17. `quillsend` → `apps-quillsend`
 18. `status-board-app` → `apps-status-board`
 19. `text-bridge` → owner's category pick
