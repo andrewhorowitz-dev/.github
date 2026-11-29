@@ -15,7 +15,7 @@
 | 2 | `aimf-protocol` | **AMBIGUOUS** — `opensource-aimf-protocol` (recommended) vs `web-aimf-andrewdhorowitz-com` | Primary artifact is the AIMF protocol specification, published openly as a reusable work; the website is its rendering. That points to `opensource-`. If the owner judges the site to be the artifact, it is `web-`. | **Public repo with a live GitHub Pages site** at the project URL (andrewhorowitz-dev.github.io/aimf-protocol/, no custom domain on the Pages config); 5 workflows (CI, Lighthouse, Links, pages-build-deployment). A rename changes the project-site URL that external readers link to. High care. |
 | 3 | `andrewdhorowitz-dev` | `web-andrewdhorowitz-dev` | The website repo for andrewdhorowitz.dev; domain hyphenated per the `web-` rule. | Private; **zero workflows** — mechanically the easiest rename on the list. Its Cloudflare Pages git source is already staled from the Nov 28 org transfer and awaits reconnection (a known owner step); do the rename in the same pass so the Pages project is connected once, to the final name. |
 | 4 | `clarity` | **`web-clarity`** — settled by the owner's Nov 29, 2026 ruling: web applications are `web-`, never `apps-` | One codebase, three products (Homework Clarity, Load Clarity, Week Clarity). The repo holds the web apps, a Worker, Firestore config, and an `android/` wrapper folder. The products' substance is the web apps served at their domains; the Android piece is a wrapper shell. Under the owner's ruling this is `web-` without a judgment call. | Private; **zero workflows**; dormant since Nov 5, 2026. Mechanically low-risk either way; the only risk is picking the wrong category and renaming twice. |
-| 5 | `demo-repository` | **AMBIGUOUS** — `templates-demo-repository` (recommended) vs leave as-is | GitHub's stock demo repo (it exists to show GitHub features). It functions as a sample/scaffold, which is `templates-` territory — but it is not one of the owner's own templates, so leaving it unprefixed is also defensible. | Private; 3 stock workflows (Auto Assign, Proof HTML, CodeQL); no external bindings. Lowest-stakes rename on the list; do it last in its phase or not at all. |
+| 5 | `demo-repository` | **LEAVE AS-IS** — owner's decision, Nov 29, 2026: demo-repository is not renamed | GitHub's stock demo repo (it exists to show GitHub features). It functions as a sample/scaffold, which is `templates-` territory — but it is not one of the owner's own templates, so leaving it unprefixed is also defensible. | Private; 3 stock workflows (Auto Assign, Proof HTML, CodeQL); no external bindings. Lowest-stakes rename on the list; do it last in its phase or not at all. |
 | 6 | `durable-chat-template` | `templates-durable-chat` | A starter repo meant to be copied (Wrangler/TypeScript scaffold). The prefix replaces the trailing `-template`. | Private; 1 workflow (Dependabot only). Very low risk. |
 | 7 | `family-board` | `apps-family-board` | Native Android TV shell for the Family Board — an installable app. | Private; 1 workflow (Build Android (TV)). Play-linked release path; medium risk, standard reference sweep. |
 | 8 | `family-cards` | `web-family-cards` | The live Family Cards tool is a website (index, Pages functions, manifest at the root). Product-named rather than domain-named because the live tool has no public domain of its own (its public face is the demo, row 9). | Private; **5 workflows** (CI, Tests, Links, Actionlint) — live CI. The fleet publish registry and generator configs key this repo by slug; the sweep must update them in the same pass. Medium risk. |
@@ -53,7 +53,7 @@
 | `templates-` | 1 | durable-chat-template |
 | `fleet-` | 3 | fleet-kit (no change), fleet-ci (no change), infra-state (renamed) |
 | Exempt | 3 | `.github`, my-family-routines-app-archive, routines-and-streaks-archive |
-| AMBIGUOUS / undecided | 4 | aimf-protocol, clarity, demo-repository, text-bridge |
+| AMBIGUOUS / undecided | 2 | aimf-protocol, text-bridge |
 | No artifact (do not rename) | 1 | my-family-routines-app |
 
 (Counts overlap where a repo is both counted under its recommended category and listed as ambiguous: aimf-protocol and text-bridge are counted by their recommendations above — aimf in `opensource-`, text-bridge's recommendation would make `apps-` 7. The table counts each repo once by its row's primary disposition; totals: 6 + 6 + 1 + 1 + 1 + 3 + 3 + 4 + 1 = 26, with aimf-protocol and text-bridge sitting in the ambiguous row-count and their recommended categories noted.)
@@ -66,7 +66,7 @@
 3. `quillsend-site` → `web-quillsend-app` (after the Pages-source check in its risk note)
 4. `andrewdhorowitz-dev` → `web-andrewdhorowitz-dev` (same pass as its already-owed Cloudflare Pages reconnection)
 5. `clarity` → owner's category pick (zero workflows; dormant)
-6. `demo-repository` → owner's pick, or leave (zero stakes)
+6. `demo-repository` → LEAVE AS-IS (owner's decision, Nov 29, 2026)
 
 **Phase B — live CI, internal only:**
 7. `status-board` → `services-status-board` (verify the live board afterward)
