@@ -7,7 +7,11 @@ name: Repo Guard
 # guard runs, into the transient .repo-guard-kit/ path, using the read-only
 # FLEET_KIT_READ_TOKEN org secret.
 
+# Dev-org home: other andrewhorowitz-dev repos invoke this file via a tiny
+# caller (uses: andrewhorowitz-dev/.github/.github/workflows/repo-guard.yml@main,
+# secrets: inherit) instead of carrying their own copy.
 on:
+  workflow_call:
   pull_request:
   push:
     branches: [main]
