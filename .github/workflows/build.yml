@@ -1,0 +1,15 @@
+# This repo has no single build artifact; the org floor requires a check
+# named `build`; this job is that named gate, added under Andrew's
+# Dec 11, 2026 ruling accepting a dummy always-pass check.
+name: build
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Named gate (no build artifact in this repo)
+        run: echo "This repo has no single build artifact; this job exists so the org-required build check is emitted, and it always passes by design (Andrew, Dec 11, 2026)."
