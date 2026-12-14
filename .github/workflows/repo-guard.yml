@@ -12,6 +12,12 @@ name: Repo Guard
 # secrets: inherit) instead of carrying their own copy.
 on:
   workflow_call:
+    inputs:
+      install-presidio:
+        description: "Install Microsoft Presidio + the spaCy small model so the content-home-address scoring layer runs live in this workflow (default false: the layer reports a WARN that it was skipped and the deterministic layers still run)"
+        required: false
+        type: boolean
+        default: false
   pull_request:
   push:
     branches: [main]
@@ -43,6 +49,26 @@ jobs:
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
           gitleaks version
+
+      - name: Cache the Presidio venv
+        if: inputs.install-presidio || github.repository == 'andrewdhorowitz-dev/.github'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/presidio-venv
+          key: presidio-venv-v1-${{ runner.os }}
+
+      - name: Install Presidio (content-home-address scoring layer)
+        if: inputs.install-presidio || github.repository == 'andrewdhorowitz-dev/.github'
+        run: |
+          set -euo pipefail
+          VENV="${{ runner.temp }}/presidio-venv"
+          if [ ! -x "$VENV/bin/python" ]; then
+            python3 -m venv "$VENV"
+            "$VENV/bin/pip" install --quiet presidio-analyzer
+            "$VENV/bin/python" -m spacy download en_core_web_sm
+          fi
+          "$VENV/bin/python" -c 'import presidio_analyzer; print("presidio ok")'
+          echo "PRESIDIO_SCAN_PYTHON=$VENV/bin/python" >> "$GITHUB_ENV"
 
       - name: Run repo-guard over the PR/push range
         env:
