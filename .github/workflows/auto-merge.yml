@@ -1,0 +1,43 @@
+name: Auto-Merge
+
+# Inline shape for repos outside the fleet-kit org: GitHub bars cross-org
+# calls to private reusable workflows, so this file runs the same steps as
+# fleet-kit's reusable auto-merge workflow directly. Nothing of fleet-kit is
+# committed to this repo — the kit is checked out at run time, only when the
+# arming runs, into the transient .auto-merge-kit/ path, using the read-only
+# FLEET_KIT_READ_TOKEN org secret.
+#
+# Dev-org home: other andrewhorowitz-dev repos invoke this file via a tiny
+# caller (uses: andrewhorowitz-dev/.github/.github/workflows/auto-merge.yml@main,
+# secrets: inherit) instead of calling fleet-kit's workflow cross-org.
+
+on:
+  workflow_call:
+    inputs:
+      kit-ref:
+        description: "fleet-kit ref to take the auto-merge kit from"
+        required: false
+        type: string
+        default: "main"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable-auto-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fleet-kit (the auto-merge kit)
+        uses: actions/checkout@v5
+        with:
+          repository: andrewlabresearchstudio/fleet-kit
+          ref: ${{ inputs.kit-ref }}
+          token: ${{ secrets.FLEET_KIT_READ_TOKEN }}
+          path: .auto-merge-kit
+
+      - name: Arm auto-merge (unless this repo is excepted)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: bash .auto-merge-kit/auto-merge/arm-auto-merge.sh
