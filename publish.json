@@ -1,0 +1,17 @@
+{
+  "private_hosts": [],
+  "project": "andrewdhorowitz-dev .github",
+  "public_urls": {
+    "demo": null,
+    "docs": null,
+    "interactive": null,
+    "site": null
+  },
+  "section": {
+    "blurb": ".github \u2014 the andrewdhorowitz-dev org's profile and shared plumbing: the org profile, reusable CI workflows (build, repo guard), and the org's naming and build standards.",
+    "family_visible": false,
+    "group": "shared-infrastructure",
+    "include": true
+  },
+  "status": "public"
+}
