@@ -26,6 +26,7 @@ permissions:
 
 jobs:
   enable-auto-merge:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout fleet-kit (the auto-merge kit)
@@ -41,3 +42,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: bash .auto-merge-kit/auto-merge/arm-auto-merge.sh
+
+  update-pr-branches:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fleet-kit (the auto-merge kit)
+        uses: actions/checkout@v5
+        with:
+          repository: andrewlabresearchstudio/fleet-kit
+          ref: ${{ inputs.kit-ref }}
+          token: ${{ secrets.FLEET_KIT_READ_TOKEN }}
+          path: .auto-merge-kit
+
+      - name: Update open PR branches behind main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .auto-merge-kit/auto-merge/update-pr-branches.sh
