@@ -27,6 +27,14 @@ permissions:
 
 jobs:
   repo-guard:
+    # Concurrency (Dec 16, 2026): one Repo Guard run per PR at a time —
+    # a new head cancels the stale head's run. Same group and semantics
+    # as fleet-kit's reusable (this file is its dev-org inline shape):
+    # fixed prefix, because inside a called workflow github.workflow
+    # is the caller's name; PR-only cancellation, main pushes queue.
+    concurrency:
+      group: repo-guard-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout caller repo (full history)

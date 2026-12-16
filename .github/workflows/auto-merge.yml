@@ -23,6 +23,13 @@ on:
 jobs:
   enable-auto-merge:
     if: github.event_name == 'pull_request'
+    # Concurrency (Dec 16, 2026): one arming run per PR at a time;
+    # arming is idempotent, so a re-trigger may cancel the stale run.
+    # Same group/semantics as fleet-kit's reusable (this file is its
+    # dev-org inline shape).
+    concurrency:
+      group: auto-merge-arm-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -44,6 +51,13 @@ jobs:
 
   update-pr-branches:
     if: github.event_name == 'push'
+    # Concurrency (Dec 16, 2026): per-repo singleton that QUEUES —
+    # an update pass is never killed mid-flight; every pass re-scans
+    # all open PRs, so a replaced queued pass loses nothing. Same
+    # group/semantics as fleet-kit's reusable.
+    concurrency:
+      group: branch-update-${{ github.repository }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
