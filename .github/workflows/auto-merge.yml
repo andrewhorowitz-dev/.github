@@ -4,7 +4,9 @@ name: Auto-Merge
 # calls to private reusable workflows, so this file runs the same steps as
 # fleet-kit's reusable auto-merge workflow directly. Nothing of fleet-kit is
 # committed to this repo — the kit is checked out at run time, only when the
-# arming runs, into the transient .auto-merge-kit/ path, using the read-only
+# arming runs, into the transient .auto-merge-kit/ path, from the dev-org
+# mirror andrewhorowitz-dev/fleet-kit (a synced copy of
+# andrewlabresearchstudio/fleet-kit) using the dev org's read-only
 # FLEET_KIT_READ_TOKEN org secret.
 #
 # Dev-org home: other andrewhorowitz-dev repos invoke this file via a tiny
@@ -38,7 +40,7 @@ jobs:
       - name: Checkout fleet-kit (the auto-merge kit)
         uses: actions/checkout@v5
         with:
-          repository: andrewlabresearchstudio/fleet-kit
+          repository: andrewhorowitz-dev/fleet-kit
           ref: ${{ inputs.kit-ref }}
           token: ${{ secrets.FLEET_KIT_READ_TOKEN }}
           path: .auto-merge-kit
@@ -66,7 +68,7 @@ jobs:
       - name: Checkout fleet-kit (the auto-merge kit)
         uses: actions/checkout@v5
         with:
-          repository: andrewlabresearchstudio/fleet-kit
+          repository: andrewhorowitz-dev/fleet-kit
           ref: ${{ inputs.kit-ref }}
           token: ${{ secrets.FLEET_KIT_READ_TOKEN }}
           path: .auto-merge-kit
