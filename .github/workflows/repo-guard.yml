@@ -42,7 +42,7 @@ jobs:
     concurrency:
       group: repo-guard-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-    runs-on: ${{ fromJSON(inputs.runs-on) }}
+    runs-on: ${{ fromJSON(inputs.runs-on || '"ubuntu-latest"') }}
     steps:
       - name: Checkout caller repo (full history)
         uses: actions/checkout@v5
