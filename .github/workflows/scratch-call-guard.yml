@@ -1,0 +1,13 @@
+name: Scratch Guard Call
+
+# Scratch caller (test branch only - do not merge): invokes the repointed
+# Repo Guard wrapper from PR #23's branch the same way other dev-org repos
+# invoke it in production (workflow_call + secrets: inherit), so the
+# wrapper's runs-on input receives its declared default.
+on:
+  pull_request:
+
+jobs:
+  call-guard:
+    uses: andrewhorowitz-dev/.github/.github/workflows/repo-guard.yml@fix/gitleaks-temp-dir-runs-on
+    secrets: inherit
