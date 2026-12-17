@@ -4,7 +4,9 @@ name: Repo Guard
 # calls to private reusable workflows, so this file runs the same steps as
 # fleet-kit's reusable repo-guard workflow directly. Nothing of fleet-kit is
 # committed to this repo — the kit is checked out at run time, only when the
-# guard runs, into the transient .repo-guard-kit/ path, using the read-only
+# guard runs, into the transient .repo-guard-kit/ path, from the dev-org
+# mirror andrewhorowitz-dev/fleet-kit (a synced copy of
+# andrewlabresearchstudio/fleet-kit) using the dev org's read-only
 # FLEET_KIT_READ_TOKEN org secret.
 
 # Dev-org home: other andrewhorowitz-dev repos invoke this file via a tiny
@@ -50,9 +52,9 @@ jobs:
       - name: Checkout fleet-kit (the guard kit)
         uses: actions/checkout@v5
         with:
-          repository: andrewlabresearchstudio/fleet-kit
+          repository: andrewhorowitz-dev/fleet-kit
           ref: main
-          token: ${{ secrets.FLEET_KIT_READ_TOKEN_LLC_ORG_ONLY }}
+          token: ${{ secrets.FLEET_KIT_READ_TOKEN }}
           path: .repo-guard-kit
 
       - name: Install gitleaks (pinned)
