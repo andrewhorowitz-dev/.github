@@ -52,7 +52,7 @@ jobs:
         with:
           repository: andrewlabresearchstudio/fleet-kit
           ref: main
-          token: ${{ secrets.FLEET_KIT_READ_TOKEN }}
+          token: ${{ secrets.FLEET_KIT_READ_TOKEN_LLC_ORG_ONLY }}
           path: .repo-guard-kit
 
       - name: Install gitleaks (pinned)
